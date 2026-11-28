@@ -22,6 +22,9 @@ public class MenuManager : MonoBehaviour
     [SerializeField]
     private GameObject settingsPanel;
 
+    [SerializeField]
+    private GameObject endlessWarningPanel;
+
     private void Awake()
     {
         if (_instance != null && _instance != this)
@@ -95,5 +98,27 @@ public class MenuManager : MonoBehaviour
     public void LoadMenu()
     {
         SceneManager.LoadScene("MainMenu");
+    }
+
+    public void StartEndlessMode()
+    {
+        if (endlessWarningPanel != null)
+        {
+            endlessWarningPanel.SetActive(true);
+        }
+    }
+
+    public void ConfirmEndless()
+    {
+        PlayerPrefs.SetInt("EndlessMode", 1);
+        SceneManager.LoadScene(gameSceneName);
+    }
+
+    public void HideEndlessWarning()
+    {
+        if (endlessWarningPanel != null)
+        {
+            endlessWarningPanel.SetActive(false);
+        }
     }
 }

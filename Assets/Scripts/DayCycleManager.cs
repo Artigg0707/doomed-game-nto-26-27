@@ -173,6 +173,10 @@ public class DayCycleManager : MonoBehaviour
         {
             OnDefeat?.Invoke();
         }
+        else if (PlayerPrefs.GetInt("EndlessMode", 0) == 1)
+        {
+            // Бесконечный режим: победа не срабатывает
+        }
         else if (report.completedDay >= VictoryDay)
         {
             OnVictory?.Invoke();
