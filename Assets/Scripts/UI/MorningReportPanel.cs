@@ -37,7 +37,6 @@ public class MorningReportPanel : MonoBehaviour
     [SerializeField] private GameObject bedMenuPanel;
     [Tooltip("Базовая камера игрока (CinemachineCamera), приоритет которой вернуть после сна")]
     [SerializeField] private CinemachineCamera playerCamera;
-    [Tooltip("Базовый приоритет камеры игрока (обычно 10 или выше)")]
     [SerializeField] private int playerCameraBasePriority = 10;
     [Header("Настройки комментариев коменданта")]
     [SerializeField] private CommandantCommentSettings commentSettings;
@@ -104,42 +103,52 @@ public class MorningReportPanel : MonoBehaviour
         if (r.resourceChanges.Count > 0)
         {
             foreach (var m in r.resourceChanges)
-                sb.AppendLine("- " + m);
+                sb.AppendLine("• " + m);
         }
         else
         {
-            sb.AppendLine("- Без изменений.");
+            sb.AppendLine("• Без изменений.");
         }
 
         sb.AppendLine();
 
         
         sb.AppendLine("Состояние жителей:");
-        if (r.survivalChanges.Count > 0)
+        sb.AppendLine();
+        var residentLines = FormatResidentLines(r.survivalChanges);
+        if (residentLines.Count > 0)
         {
-            foreach (var m in r.survivalChanges)
-                sb.AppendLine("- " + m);
+            for (int i = 0; i < residentLines.Count; i++)
+            {
+                if (i > 0)
+                    sb.AppendLine();
+                sb.AppendLine("\t• " + residentLines[i]);
+            }
         }
         else
         {
-            sb.AppendLine("- Нет жителей в бункере.");
+            sb.AppendLine("\t• Нет жителей в бункере.");
+        }
+
+        foreach (var d in r.deaths)
+        {
+            sb.AppendLine();
+            sb.AppendLine($"\t• {d} не выжил.");
+        }
+
+        foreach (var d in r.departures)
+        {
+            sb.AppendLine();
+            sb.AppendLine($"\t• {d} ушёл из бункера, не выдержав происходящего.");
         }
 
         
-        foreach (var d in r.deaths)
-            sb.AppendLine($"- {d} не выжил.");
-
-        
-        foreach (var d in r.departures)
-            sb.AppendLine($"- {d} ушёл из бункера, не выдержав происходящего.");
-
-       
         if (r.expeditionReturns.Count > 0)
         {
             sb.AppendLine();
             sb.AppendLine("Экспедиции:");
             foreach (var e in r.expeditionReturns)
-                sb.AppendLine($"- {e}");
+                sb.AppendLine("• " + e);
         }
 
         
@@ -148,21 +157,70 @@ public class MorningReportPanel : MonoBehaviour
             sb.AppendLine();
             sb.AppendLine("Особые события:");
             foreach (var e in r.specialEvents)
-                sb.AppendLine($"- {e}");
+                sb.AppendLine("• " + e);
         }
 
         sb.AppendLine();
 
         
-        
-        
         sb.AppendLine(r.GetSummaryLine());
 
         sb.AppendLine();
         sb.AppendLine("Заметка коменданта:");
-        sb.AppendLine("- " + GetCommandantComment(r));
+        sb.AppendLine("• " + GetCommandantComment(r));
 
         return sb.ToString();
+    }
+
+    /// <summary>
+    /// Сворачивает строки состояния жителей: основная строка «Имя: …» и все
+    /// следующие «-> …» строки объединяются в одну строку на человека,
+    /// чтобы в отчёте не было разорванных записей и лишних символов.
+    /// </summary>
+    private List<string> FormatResidentLines(List<string> survivalChanges)
+    {
+        var result = new List<string>();
+        string currentName = null;
+        var currentParts = new List<string>();
+
+        void Flush()
+        {
+            if (currentName != null)
+                result.Add($"{currentName}: {string.Join("; ", currentParts)}");
+            currentName = null;
+            currentParts = new List<string>();
+        }
+
+        foreach (var raw in survivalChanges)
+        {
+            var line = raw.Trim();
+            if (line.Length == 0)
+                continue;
+
+            if (line.StartsWith("->"))
+            {
+                if (currentParts.Count > 0)
+                    currentParts.Add(line.TrimStart('-', '>', ' ').Trim().TrimEnd('.'));
+                continue;
+            }
+
+            if (line.Contains(":"))
+            {
+                Flush();
+                var idx = line.IndexOf(':');
+                currentName = line.Substring(0, idx).Trim();
+                currentParts.Add(line.Substring(idx + 1).Trim().TrimEnd('.'));
+            }
+            else
+            {
+                // Строка без имени — записываем как отдельную запись
+                Flush();
+                result.Add(line);
+            }
+        }
+
+        Flush();
+        return result;
     }
 
     private string GetCommandantComment(NightReportData r)

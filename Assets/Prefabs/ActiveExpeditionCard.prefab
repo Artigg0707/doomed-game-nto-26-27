@@ -34,8 +34,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -2.6246948, y: 36.1383}
-  m_SizeDelta: {x: 341.8547, y: 36.493}
+  m_AnchoredPosition: {x: 1.914093, y: 36.138298}
+  m_SizeDelta: {x: 332.7771, y: 36.493}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6540372557528542434
 CanvasRenderer:
@@ -100,7 +100,7 @@ MonoBehaviour:
   m_fontSizeMax: 72
   m_fontStyle: 0
   m_HorizontalAlignment: 1
-  m_VerticalAlignment: 256
+  m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
@@ -171,8 +171,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -2.6246948, y: -36.6729}
-  m_SizeDelta: {x: 341.8547, y: 36.493}
+  m_AnchoredPosition: {x: 1.914093, y: -36.6729}
+  m_SizeDelta: {x: 332.7771, y: 36.493}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7565375633273670278
 CanvasRenderer:
@@ -237,7 +237,7 @@ MonoBehaviour:
   m_fontSizeMax: 72
   m_fontStyle: 0
   m_HorizontalAlignment: 1
-  m_VerticalAlignment: 256
+  m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
@@ -314,7 +314,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 350.3474, y: 119.212}
+  m_SizeDelta: {x: 350.3474, y: 114.7142}
   m_Pivot: {x: 0, y: 0}
 --- !u!222 &8690729284402326824
 CanvasRenderer:
@@ -425,8 +425,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -2.6246948, y: -0.65250015}
-  m_SizeDelta: {x: 341.8547, y: 36.493}
+  m_AnchoredPosition: {x: 1.914093, y: -0.65250015}
+  m_SizeDelta: {x: 332.7771, y: 36.493}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3069805124290014560
 CanvasRenderer:
@@ -491,7 +491,7 @@ MonoBehaviour:
   m_fontSizeMax: 72
   m_fontStyle: 0
   m_HorizontalAlignment: 1
-  m_VerticalAlignment: 256
+  m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
