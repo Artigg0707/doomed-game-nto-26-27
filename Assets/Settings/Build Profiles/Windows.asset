@@ -23,6 +23,9 @@ MonoBehaviour:
   m_OverrideGlobalSceneList: 1
   m_Scenes:
   - m_enabled: 1
+    m_path: Assets/Scenes/MainMenu.unity
+    m_guid: 0165e0b6637804444b77cc4220b5953e
+  - m_enabled: 1
     m_path: Assets/Scenes/GameScene 1.unity
     m_guid: bc2cc91c57e20bf4aa90859174b15637
   m_HasScriptingDefines: 0

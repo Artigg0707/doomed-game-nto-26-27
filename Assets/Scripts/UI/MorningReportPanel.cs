@@ -96,7 +96,7 @@ public class MorningReportPanel : MonoBehaviour
         else
             sb.AppendLine("Топлива не хватило. Генератор отключён, бункер замерзает.");
 
-        sb.AppendLine($"Температура в бункере: {r.temperatureBefore} → {r.temperatureAfter}");
+        sb.AppendLine($"Температура в бункере: {r.temperatureBefore} -> {r.temperatureAfter}");
         sb.AppendLine();
 
         

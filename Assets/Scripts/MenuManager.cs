@@ -91,4 +91,9 @@ public class MenuManager : MonoBehaviour
         Application.Quit();
 #endif
     }
+
+    public void LoadMenu()
+    {
+        SceneManager.LoadScene("MainMenu");
+    }
 }
