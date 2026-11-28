@@ -2,10 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-/// <summary>
-/// Контроллер главного меню. Повесьте на любой GameObject в сцене MainMenu.
-/// Кнопки настраиваются через инспектор (OnClick -> MenuManager).
-/// </summary>
+
 public class MenuManager : MonoBehaviour
 {
     private static MenuManager _instance;
@@ -20,6 +17,11 @@ public class MenuManager : MonoBehaviour
     [SerializeField]
     private string saveSlot = "save1";
 
+    [Header("Панель настроек")]
+    [Tooltip("Перетащи сюда объект панели настрое. По умолчанию выключена.")]
+    [SerializeField]
+    private GameObject settingsPanel;
+
     private void Awake()
     {
         if (_instance != null && _instance != this)
@@ -30,7 +32,7 @@ public class MenuManager : MonoBehaviour
         _instance = this;
     }
 
-    /// <summary>Новая игра: сбросить текущий слот и загрузить сцену игры.</summary>
+
     public void NewGame()
     {
         if (SaveSystem.Instance != null)
@@ -40,7 +42,7 @@ public class MenuManager : MonoBehaviour
         SceneManager.LoadScene(gameSceneName);
     }
 
-    /// <summary>Загрузить последнее сохранение и перейти в игру.</summary>
+
     public void LoadLastSave()
     {
         if (SaveSystem.Instance == null)
@@ -59,13 +61,28 @@ public class MenuManager : MonoBehaviour
         SceneManager.LoadScene(gameSceneName);
     }
 
-    /// <summary>Открыть настройки (заглушка — подключите свою панель настроек).</summary>
+
     public void OpenSettings()
     {
-        Debug.Log("[MenuManager] Открытие настроек — пока заглушка");
+        if (settingsPanel != null)
+        {
+            settingsPanel.SetActive(true);
+        }
+        else
+        {
+            Debug.LogWarning("[MenuManager] Панель настроек не назначена в инспекторе MenuManager");
+        }
     }
 
-    /// <summary>Выйти из игры.</summary>
+    public void CloseSettings()
+    {
+        if (settingsPanel != null)
+        {
+            settingsPanel.SetActive(false);
+        }
+    }
+
+
     public void QuitGame()
     {
 #if UNITY_EDITOR
