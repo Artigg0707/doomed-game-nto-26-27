@@ -69,7 +69,7 @@ public class MenuManager : MonoBehaviour
             SaveSystem.Instance.ResetCurrentSlot();
         }
         MusicManager.Instance?.OnGameplayStart();
-        SceneManager.LoadScene(gameSceneName);
+        //SceneManager.LoadScene(gameSceneName);
     }
 
 
@@ -96,7 +96,7 @@ public class MenuManager : MonoBehaviour
 
         SaveSystem.loadPending = true;
         MusicManager.Instance?.OnGameplayStart();
-        SceneManager.LoadScene(gameSceneName);
+        //SceneManager.LoadScene(gameSceneName);
     }
 
 
@@ -180,7 +180,7 @@ public class MenuManager : MonoBehaviour
         PlayerPrefs.SetInt("EndlessMode", 1);
         PlayerPrefs.Save();
         MusicManager.Instance?.OnGameplayStart();
-        SceneManager.LoadScene(gameSceneName);
+        //SceneManager.LoadScene(gameSceneName);
     }
 
     public void HideEndlessWarning()

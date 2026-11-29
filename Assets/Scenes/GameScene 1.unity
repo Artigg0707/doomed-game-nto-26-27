@@ -6257,6 +6257,7 @@ MonoBehaviour:
   playerCamera: {fileID: 1640825934}
   objCam: {fileID: 2135382017}
   panelToOpen: {fileID: 1566248165}
+  closeAutomatically: 1
   highlightValue: 0.01
   normalValue: 0
   propertyName: _OutlineSize
@@ -7153,8 +7154,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -598.99, y: -11}
-  m_SizeDelta: {x: 640, y: 167.2393}
+  m_AnchoredPosition: {x: -617.78, y: 0}
+  m_SizeDelta: {x: 600, y: 160}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &597178392
 MonoBehaviour:
@@ -10811,6 +10812,7 @@ MonoBehaviour:
   playerCamera: {fileID: 1640825934}
   objCam: {fileID: 1705172128}
   panelToOpen: {fileID: 809457913}
+  closeAutomatically: 0
   highlightValue: 0.01
   normalValue: 0
   propertyName: _OutlineSize
@@ -11330,8 +11332,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -617.78, y: -200}
-  m_SizeDelta: {x: 600, y: 167.2393}
+  m_AnchoredPosition: {x: -637.78, y: -200}
+  m_SizeDelta: {x: 560, y: 160}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &933440758
 MonoBehaviour:
@@ -13432,6 +13434,7 @@ MonoBehaviour:
   playerCamera: {fileID: 1640825934}
   objCam: {fileID: 742780327}
   panelToOpen: {fileID: 1167158250}
+  closeAutomatically: 1
   highlightValue: 0.01
   normalValue: 0
   propertyName: _OutlineSize
@@ -14978,6 +14981,7 @@ MonoBehaviour:
   playerCamera: {fileID: 1640825934}
   objCam: {fileID: 579829622}
   panelToOpen: {fileID: 18917206}
+  closeAutomatically: 1
   highlightValue: 0.01
   normalValue: 0
   propertyName: _OutlineSize
@@ -15651,6 +15655,7 @@ MonoBehaviour:
   playerCamera: {fileID: 1640825934}
   objCam: {fileID: 725664331}
   panelToOpen: {fileID: 90865114}
+  closeAutomatically: 1
   highlightValue: 0.01
   normalValue: 0
   propertyName: _OutlineSize
@@ -16310,6 +16315,7 @@ MonoBehaviour:
   playerCamera: {fileID: 1640825934}
   objCam: {fileID: 45982576}
   panelToOpen: {fileID: 0}
+  closeAutomatically: 1
   highlightValue: 0.01
   normalValue: 0
   propertyName: _OutlineSize
@@ -17299,8 +17305,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -582.97, y: 192}
-  m_SizeDelta: {x: 669.62, y: 167.2393}
+  m_AnchoredPosition: {x: -598, y: 200}
+  m_SizeDelta: {x: 640, y: 160}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1538499424
 MonoBehaviour:
@@ -20401,6 +20407,7 @@ MonoBehaviour:
   playerCamera: {fileID: 1640825934}
   objCam: {fileID: 0}
   panelToOpen: {fileID: 0}
+  closeAutomatically: 1
   highlightValue: 0.01
   normalValue: 0
   propertyName: _OutlineSize
@@ -26776,8 +26783,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -637.78, y: -385}
-  m_SizeDelta: {x: 560, y: 167.2393}
+  m_AnchoredPosition: {x: -657.78, y: -400}
+  m_SizeDelta: {x: 520, y: 160}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2008815792
 MonoBehaviour:
@@ -26919,8 +26926,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -589.5833, y: 373.3}
-  m_SizeDelta: {x: 656.8334, y: 148.6345}
+  m_AnchoredPosition: {x: -589.5833, y: 403.62708}
+  m_SizeDelta: {x: 656.8334, y: 209.2887}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2010640254
 MonoBehaviour:
@@ -26969,8 +26976,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 96.3
-  m_fontSizeBase: 96.3
+  m_fontSize: 123.4
+  m_fontSizeBase: 123.4
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18

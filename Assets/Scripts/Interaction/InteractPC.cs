@@ -11,6 +11,7 @@ public class InteractPC : MonoBehaviour, IInteractable, IHighlightable
 
     [Header("Panel to open")]
     [SerializeField] private GameObject panelToOpen;
+    [SerializeField] private bool closeAutomatically = true;
 
     public float highlightValue = 0.01f;
     public float normalValue = 0f;
@@ -105,7 +106,7 @@ public class InteractPC : MonoBehaviour, IInteractable, IHighlightable
         if (objCam != null)
             objCam.Priority = 0;
 
-        if (panelToOpen != null)
+        if (panelToOpen != null && closeAutomatically)
             panelToOpen.SetActive(false);
         _isInteracting = false;
         ApplyHighlightValue(normalValue);
