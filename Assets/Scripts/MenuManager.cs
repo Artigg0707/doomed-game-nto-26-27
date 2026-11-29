@@ -42,7 +42,7 @@ public class MenuManager : MonoBehaviour
         {
             SaveSystem.Instance.ResetCurrentSlot();
         }
-        SceneManager.LoadScene(gameSceneName);
+        //SceneManager.LoadScene(gameSceneName);
     }
 
 
@@ -61,7 +61,7 @@ public class MenuManager : MonoBehaviour
         }
 
         SaveSystem.Instance.LoadCurrentSlot();
-        SceneManager.LoadScene(gameSceneName);
+        //SceneManager.LoadScene(gameSceneName);
     }
 
 
@@ -95,11 +95,6 @@ public class MenuManager : MonoBehaviour
 #endif
     }
 
-    public void LoadMenu()
-    {
-        SceneManager.LoadScene("MainMenu");
-    }
-
     public void StartEndlessMode()
     {
         if (endlessWarningPanel != null)
@@ -111,7 +106,7 @@ public class MenuManager : MonoBehaviour
     public void ConfirmEndless()
     {
         PlayerPrefs.SetInt("EndlessMode", 1);
-        SceneManager.LoadScene(gameSceneName);
+        //SceneManager.LoadScene(gameSceneName);
     }
 
     public void HideEndlessWarning()
