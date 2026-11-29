@@ -53,7 +53,7 @@ public class MenuManager : MonoBehaviour
     {
         // Музыка на главном меню — эмбиент.
         if (MusicManager.Instance != null)
-            MusicManager.Instance.PlayCategory(MusicCategory.Ambient);
+            MusicManager.Instance.PlayCategory(MusicCategory.Menu);
 
         if (MusicManager.Instance != null && musicSlider != null)
         {
@@ -68,6 +68,7 @@ public class MenuManager : MonoBehaviour
         {
             SaveSystem.Instance.ResetCurrentSlot();
         }
+        MusicManager.Instance?.OnGameplayStart();
         SceneManager.LoadScene(gameSceneName);
     }
 
@@ -94,6 +95,7 @@ public class MenuManager : MonoBehaviour
         }
 
         SaveSystem.loadPending = true;
+        MusicManager.Instance?.OnGameplayStart();
         SceneManager.LoadScene(gameSceneName);
     }
 
@@ -177,6 +179,7 @@ public class MenuManager : MonoBehaviour
     {
         PlayerPrefs.SetInt("EndlessMode", 1);
         PlayerPrefs.Save();
+        MusicManager.Instance?.OnGameplayStart();
         SceneManager.LoadScene(gameSceneName);
     }
 

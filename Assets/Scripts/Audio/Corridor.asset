@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DoomedGame.Audio.MusicTrack
   clip: {fileID: 8300000, guid: adf344698f680b342a81d302d4b2c0f1, type: 3}
   trackName: Corridor
-  category: 1
+  category: 0
   volume: 0.5
   loop: 1
   fadeDuration: 1.5

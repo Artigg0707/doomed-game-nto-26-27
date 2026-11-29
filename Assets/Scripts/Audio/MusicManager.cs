@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace DoomedGame.Audio
 {
@@ -24,17 +25,25 @@ namespace DoomedGame.Audio
         [Tooltip("Общая громкость всей музыки (0 — тихо, 1 — максимум)")]
         public float masterVolume = 0.7f;
 
+        [Header("Гул бункера")]
+        [Tooltip("Звук гула бункера (ループ на игровой сцене)")]
+        [SerializeField] private AudioClip bunkerHumClip;
+        [Range(0f, 1f)]
+        [Tooltip("Громкость гула бункера")]
+        [SerializeField] private float bunkerHumVolume = 0.5f;
+
 
         private AudioSource sourceA;
         private AudioSource sourceB;
+        private AudioSource bunkerHumSource;
         private bool activeA = true;
 
         private MusicTrack currentTrack;
         private float currentVolume;
         private bool isFading;
 
-
         private MusicCategory requestedCategory = MusicCategory.Ambient;
+        private bool isGameplay = false;
 
         private void Awake()
         {
@@ -55,6 +64,27 @@ namespace DoomedGame.Audio
         {
             if (Instance == this)
                 Instance = null;
+            SceneManager.sceneLoaded -= OnSceneLoaded;
+        }
+
+        private void OnEnable()
+        {
+            SceneManager.sceneLoaded += OnSceneLoaded;
+        }
+
+        private void OnDisable()
+        {
+            SceneManager.sceneLoaded -= OnSceneLoaded;
+        }
+
+        private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+        {
+            SubscribeToGameEvents();
+            if (isGameplay)
+            {
+                PlayBunkerHum();
+                PlayCategory(MusicCategory.Ambient);
+            }
         }
 
         private void Start()
@@ -67,7 +97,6 @@ namespace DoomedGame.Audio
             }
         }
 
-
         private void EnsureSources()
         {
             if (sourceA == null)
@@ -77,8 +106,13 @@ namespace DoomedGame.Audio
 
             sourceA.playOnAwake = false;
             sourceB.playOnAwake = false;
-            sourceA.loop = false;  
+            sourceA.loop = false;
             sourceB.loop = false;
+
+            if (bunkerHumSource == null)
+                bunkerHumSource = gameObject.AddComponent<AudioSource>();
+            bunkerHumSource.playOnAwake = false;
+            bunkerHumSource.loop = true;
         }
 
         private void SubscribeToGameEvents()
@@ -91,11 +125,49 @@ namespace DoomedGame.Audio
                 DayCycleManager.Instance.OnDefeat       += OnDefeat;
                 DayCycleManager.Instance.OnVictory      += OnVictory;
             }
-            
+
+        }
+
+        /// <summary> Вызывается при переходе в игровую сцену — запускает гул бункера и музыку. </summary>
+        public void OnGameplayStart()
+        {
+            isGameplay = true;
+            PlayBunkerHum();
+            PlayCategory(MusicCategory.Ambient);
+        }
+
+        /// <summary> Вызывается при возврате в главное меню — останавливает музыку и гул. </summary>
+        public void OnReturnToMenu()
+        {
+            isGameplay = false;
+            StopBunkerHum();
+            Stop();
+        }
+
+        public void PlayBunkerHum()
+        {
+            if (bunkerHumClip == null)
+            {
+                Debug.LogWarning("[MusicManager] Bunker Hum Clip не назначен в инспекторе MusicManager");
+                return;
+            }
+            bunkerHumSource.clip = bunkerHumClip;
+            bunkerHumSource.volume = bunkerHumVolume * masterVolume;
+            bunkerHumSource.Play();
+        }
+
+        public void StopBunkerHum()
+        {
+            bunkerHumSource.Stop();
+            bunkerHumSource.clip = null;
         }
 
         public void PlayCategory(MusicCategory category)
         {
+            // На игровой сцене играем любую музыку, в меню — только Menu
+            if (!isGameplay && category != MusicCategory.Menu)
+                return;
+
             requestedCategory = category;
             var track = FindTrack(category);
             if (track != null)
@@ -103,7 +175,7 @@ namespace DoomedGame.Audio
             else
                 Debug.LogWarning($"[MusicManager] Нет трека категории {category}");
         }
-        
+
         public void PlayTrack(MusicTrack track)
         {
             if (track == null || track.clip == null)
@@ -114,7 +186,7 @@ namespace DoomedGame.Audio
 
             currentTrack = track;
             currentVolume = track.volume;
-            
+
             if (IsSameTrackPlaying(track) && track.persistent)
                 return;
 
@@ -127,17 +199,19 @@ namespace DoomedGame.Audio
                 StartCoroutine(FadeOutCoroutine(fadeSeconds));
         }
 
-
         public void SetMasterVolume(float volume)
         {
             masterVolume = Mathf.Clamp01(volume);
             ApplyMasterVolume();
+            if (bunkerHumSource != null && bunkerHumSource.isPlaying)
+                bunkerHumSource.volume = bunkerHumVolume * masterVolume;
         }
 
         public void SetMuted(bool muted)
         {
             if (sourceA != null) sourceA.mute = muted;
             if (sourceB != null) sourceB.mute = muted;
+            if (bunkerHumSource != null) bunkerHumSource.mute = muted;
         }
 
 
@@ -260,7 +334,7 @@ namespace DoomedGame.Audio
             if (inactive != null && inactive.isPlaying)
                 inactive.volume = baseVol;
         }
-        
+
         public void OnDayStarted()
         {
             PlayCategory(MusicCategory.Ambient);
@@ -278,7 +352,8 @@ namespace DoomedGame.Audio
 
         public void OnDefeat()
         {
-            PlayCategory(MusicCategory.Defeat);
+            // При поражении выключаем музыку полностью, но гул бункера остаётся
+            Stop();
         }
 
         public void OnMenuOpened()
@@ -287,3 +362,4 @@ namespace DoomedGame.Audio
         }
     }
 }
+

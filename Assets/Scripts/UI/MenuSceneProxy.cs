@@ -1,5 +1,6 @@
 using DoomedGame.Audio;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class MenuSceneProxy : MonoBehaviour
 {
@@ -51,5 +52,11 @@ public class MenuSceneProxy : MonoBehaviour
     public void SaveGame()
     {
         SaveSystem.Instance?.SaveGame();
+    }
+
+    public void LoadMenu()
+    {
+        MusicManager.Instance?.OnReturnToMenu();
+        SceneManager.LoadScene("MainMenu");
     }
 }

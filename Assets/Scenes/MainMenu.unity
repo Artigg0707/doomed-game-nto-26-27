@@ -636,12 +636,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DoomedGame.Audio.MusicManager
   musicTracks:
+  - {fileID: 11400000, guid: c5fe970b820f09245a436bfa4cd4f6bc, type: 2}
   - {fileID: 11400000, guid: 6ac2513986aa3274d8b1c7ac9fd37197, type: 2}
   - {fileID: 11400000, guid: f99071245c34d6e498f58407882252e3, type: 2}
-  - {fileID: 11400000, guid: c5fe970b820f09245a436bfa4cd4f6bc, type: 2}
   playOnAwake: 1
   defaultCategory: 1
   masterVolume: 0.7
+  bunkerHumClip: {fileID: 8300000, guid: 45a8ce3f693dfab4c854476271f0f6ee, type: 3}
+  bunkerHumVolume: 1
 --- !u!4 &592755849
 Transform:
   m_ObjectHideFlags: 0

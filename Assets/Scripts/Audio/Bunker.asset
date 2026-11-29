@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DoomedGame.Audio.MusicTrack
   clip: {fileID: 8300000, guid: 4549649acffc0574da4fae2e237c59c1, type: 3}
   trackName: Bunker
-  category: 1
+  category: 0
   volume: 0.5
   loop: 1
   fadeDuration: 1.5
