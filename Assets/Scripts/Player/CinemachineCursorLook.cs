@@ -48,17 +48,14 @@ public class CinemachineCursorLook : MonoBehaviour
         _currentPitch = Mathf.Lerp(_currentPitch, targetPitch, smoothSpeed * Time.deltaTime);
 
         transform.localRotation = Quaternion.Euler(_currentPitch, _currentYaw, 0);
-
-        // Считаем изменение угла по каждой оси
+        
         float deltaYaw = Mathf.Abs(_currentYaw - _lastYaw);
         float deltaPitch = Mathf.Abs(_currentPitch - _lastPitch);
 
         float deltaAngle = deltaYaw + deltaPitch;
-
-        // Передаём прогресс обучения
+        
         teachManager.UpdateStep("Rotate", deltaAngle);
-
-        // Обновляем предыдущие значения
+        
         _lastYaw = _currentYaw;
         _lastPitch = _currentPitch;
     }

@@ -12,4 +12,8 @@ public class CloseWindow : MonoBehaviour
     {
         gameObject.SetActive(false);
     }
+    public void OpenWindows()
+    {
+        gameObject.SetActive(true);
+    }
 }

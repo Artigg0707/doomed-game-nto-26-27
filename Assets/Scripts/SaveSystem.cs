@@ -20,6 +20,7 @@ public class SaveData
     public bool noteResolvedToday;
     public Vector3SaveData playerPosition;
     public List<CustomSaveEntry> custom = new List<CustomSaveEntry>();
+    public List<CardPositionSaveData> cardPositions = new List<CardPositionSaveData>();
 }
 
 [Serializable]
@@ -27,6 +28,14 @@ public class CustomSaveEntry
 {
     public string key;
     public string value;
+}
+
+[Serializable]
+public class CardPositionSaveData
+{
+    public string characterName;
+    public float posX;
+    public float posY;
 }
 
 [Serializable]
@@ -88,6 +97,8 @@ public class Vector3SaveData
 public class SaveSystem : MonoBehaviour
 {
     public static SaveSystem Instance;
+    public static SaveData pendingData;
+    public static bool loadPending;
     public string saveFolder = "Saves";
     public string extension = ".json";
     public string currentSlot = "save1";
@@ -103,13 +114,32 @@ public class SaveSystem : MonoBehaviour
         Instance = this;
     }
 
+    private void Start()
+    {
+        if (loadPending && pendingData != null)
+        {
+            loadPending = false;
+            ApplyData(pendingData);
+            pendingData = null;
+        }
+    }
+
     public string GetPath(string slot)
     {
         return Path.Combine(Application.persistentDataPath, saveFolder, slot + extension);
     }
 
+    public SaveData LoadGameData(string slot)
+    {
+        string path = GetPath(slot);
+        if (!File.Exists(path)) return null;
+        string json = File.ReadAllText(path);
+        return JsonUtility.FromJson<SaveData>(json);
+    }
+
     public void SaveGame(string slot)
     {
+        Debug.Log($"[SaveSystem] SaveGame called with slot='{slot}'");
         Directory.CreateDirectory(Path.GetDirectoryName(GetPath(slot)));
         SaveData data = CollectData();
         foreach (var entry in customEntries)
@@ -117,11 +147,18 @@ public class SaveSystem : MonoBehaviour
             data.custom.Add(new CustomSaveEntry { key = entry.key, value = entry.value });
         }
         File.WriteAllText(GetPath(slot), JsonUtility.ToJson(data, true));
+        Debug.Log($"[SaveSystem] Saved to {GetPath(slot)}");
     }
 
     public void SaveCurrentSlot()
     {
+        Debug.Log($"[SaveSystem] SaveCurrentSlot called, slot='{currentSlot}'");
         SaveGame(currentSlot);
+    }
+
+    public void SaveGame()
+    {
+        SaveCurrentSlot();
     }
 
     public void LoadGame(string slot)
@@ -299,10 +336,31 @@ public class SaveSystem : MonoBehaviour
             data.playerPosition = new Vector3SaveData { x = pos.x, y = pos.y, z = pos.z };
         }
 
+        // Сохраняем позиции карточек персонажей на доске
+        var cardDrags = FindObjectsOfType<CharacterCardDrag>();
+        if (cardDrags != null && cardDrags.Length > 0)
+        {
+            data.cardPositions = new List<CardPositionSaveData>();
+            foreach (var drag in cardDrags)
+            {
+                if (drag == null) continue;
+                var cardUI = drag.GetComponent<CharacterCardUI>();
+                if (cardUI == null || cardUI.Character == null) continue;
+                var rect = drag.GetComponent<RectTransform>();
+                if (rect == null) continue;
+                data.cardPositions.Add(new CardPositionSaveData
+                {
+                    characterName = cardUI.Character.fullName,
+                    posX = rect.localPosition.x,
+                    posY = rect.localPosition.y
+                });
+            }
+        }
+
         return data;
     }
 
-    private void ApplyData(SaveData data)
+    public void ApplyData(SaveData data)
     {
         ResourceManager rm = ResourceManager.Instance;
         if (rm != null && data.resources != null && rm.resourceData != null)
@@ -359,6 +417,27 @@ public class SaveSystem : MonoBehaviour
                 loadedCharacters.Add(c);
             }
             cm.ReloadCharacters(loadedCharacters);
+
+            // Восстанавливаем позиции карточек на доске
+            if (data.cardPositions != null)
+            {
+                var cardDrags = FindObjectsOfType<CharacterCardDrag>();
+                foreach (var drag in cardDrags)
+                {
+                    if (drag == null) continue;
+                    var cardUI = drag.GetComponent<CharacterCardUI>();
+                    if (cardUI == null || cardUI.Character == null) continue;
+                    var saved = data.cardPositions.Find(cp => cp.characterName == cardUI.Character.fullName);
+                    if (saved != null)
+                    {
+                        var rect = drag.GetComponent<RectTransform>();
+                        if (rect != null)
+                        {
+                            rect.localPosition = new Vector3(saved.posX, saved.posY, rect.localPosition.z);
+                        }
+                    }
+                }
+            }
         }
 
         ExpeditionManager em = FindObjectOfType<ExpeditionManager>();

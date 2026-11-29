@@ -1,7 +1,8 @@
 using System;
+using DoomedGame.Audio;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-
+using UnityEngine.UI;
 
 public class MenuManager : MonoBehaviour
 {
@@ -18,12 +19,19 @@ public class MenuManager : MonoBehaviour
     private string saveSlot = "save1";
 
     [Header("Панель настроек")]
-    [Tooltip("Перетащи сюда объект панели настрое. По умолчанию выключена.")]
+    [Tooltip("Перетащи сюда объект панели настроек. По умолчанию выключена.")]
     [SerializeField]
     private GameObject settingsPanel;
 
     [SerializeField]
     private GameObject endlessWarningPanel;
+
+    [Header("Громкость музыки")]
+    [Tooltip("Слайдер громкости музыки на панели настроек")]
+    [SerializeField]
+    private Slider musicSlider;
+
+    private const string VolumeKey = "MusicVolume";
 
     private void Awake()
     {
@@ -33,6 +41,24 @@ public class MenuManager : MonoBehaviour
             return;
         }
         _instance = this;
+
+        if (musicSlider != null)
+        {
+            musicSlider.onValueChanged.AddListener(SetMusicVolume);
+            ApplySavedVolume();
+        }
+    }
+
+    private void Start()
+    {
+        // Музыка на главном меню — эмбиент.
+        if (MusicManager.Instance != null)
+            MusicManager.Instance.PlayCategory(MusicCategory.Ambient);
+
+        if (MusicManager.Instance != null && musicSlider != null)
+        {
+            musicSlider.value = MusicManager.Instance.masterVolume;
+        }
     }
 
 
@@ -42,7 +68,7 @@ public class MenuManager : MonoBehaviour
         {
             SaveSystem.Instance.ResetCurrentSlot();
         }
-        //SceneManager.LoadScene(gameSceneName);
+        SceneManager.LoadScene(gameSceneName);
     }
 
 
@@ -60,16 +86,28 @@ public class MenuManager : MonoBehaviour
             return;
         }
 
-        SaveSystem.Instance.LoadCurrentSlot();
-        //SceneManager.LoadScene(gameSceneName);
+        SaveSystem.pendingData = SaveSystem.Instance.LoadGameData(saveSlot);
+        if (SaveSystem.pendingData == null)
+        {
+            Debug.LogWarning($"[MenuManager] Не удалось прочитать сохранение слота '{saveSlot}'");
+            return;
+        }
+
+        SaveSystem.loadPending = true;
+        SceneManager.LoadScene(gameSceneName);
     }
 
 
     public void OpenSettings()
     {
+        if (settingsPanel == null)
+        {
+            settingsPanel = GameObject.Find("SettingsPanel") ?? GameObject.Find("SettingPanel");
+        }
         if (settingsPanel != null)
         {
             settingsPanel.SetActive(true);
+            ApplySavedVolume();
         }
         else
         {
@@ -77,8 +115,40 @@ public class MenuManager : MonoBehaviour
         }
     }
 
+    public void SetMusicVolume(float value)
+    {
+        if (MusicManager.Instance != null)
+        {
+            MusicManager.Instance.SetMasterVolume(value);
+        }
+        SaveVolume(value);
+    }
+
+    private void ApplySavedVolume()
+    {
+        float saved = PlayerPrefs.GetFloat(VolumeKey, 0.7f);
+        if (musicSlider != null)
+        {
+            musicSlider.value = saved;
+        }
+        if (MusicManager.Instance != null)
+        {
+            MusicManager.Instance.SetMasterVolume(saved);
+        }
+    }
+
+    private void SaveVolume(float value)
+    {
+        PlayerPrefs.SetFloat(VolumeKey, value);
+        PlayerPrefs.Save();
+    }
+
     public void CloseSettings()
     {
+        if (settingsPanel == null)
+        {
+            settingsPanel = GameObject.Find("SettingsPanel") ?? GameObject.Find("SettingPanel");
+        }
         if (settingsPanel != null)
         {
             settingsPanel.SetActive(false);
@@ -106,7 +176,8 @@ public class MenuManager : MonoBehaviour
     public void ConfirmEndless()
     {
         PlayerPrefs.SetInt("EndlessMode", 1);
-        //SceneManager.LoadScene(gameSceneName);
+        PlayerPrefs.Save();
+        SceneManager.LoadScene(gameSceneName);
     }
 
     public void HideEndlessWarning()
