@@ -7,4 +7,9 @@ public class CloseWindow : MonoBehaviour
     {
         Destroy(gameObject);
     }
+
+    public void CloseWindows()
+    {
+        gameObject.SetActive(false);
+    }
 }
