@@ -484,7 +484,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &18917207
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2602,9 +2602,9 @@ RectTransform:
   m_Father: {fileID: 2015969165}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: -17}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &165041154
 MonoBehaviour:
@@ -3299,7 +3299,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u041C\u0435\u043D\u044E"
+  m_text: "\u0417\u0430\u043D\u043E\u0432\u043E"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: eba1d2beddcfbfd499737bd0766d63c8, type: 2}
   m_sharedMaterial: {fileID: 9010408449365845752, guid: eba1d2beddcfbfd499737bd0766d63c8, type: 2}
@@ -3444,7 +3444,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 55.3
+  m_fontSize: 72
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -3513,8 +3513,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -235.6926, y: 16.6973}
-  m_SizeDelta: {x: 300.2749, y: 121.5162}
+  m_AnchoredPosition: {x: -107.1059, y: 45.135265}
+  m_SizeDelta: {x: 557.448, y: 102.5795}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &257370112
 GameObject:
@@ -12112,10 +12112,22 @@ MonoBehaviour:
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
   m_Interactable: 1
-  m_TargetGraphic: {fileID: 996403828}
+  m_TargetGraphic: {fileID: 2008815793}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 999999003}
+        m_TargetAssemblyTypeName: MenuSceneProxy, Assembly-CSharp
+        m_MethodName: LoadMenu
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &996403828
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14020,9 +14032,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 161889486}
-        m_TargetAssemblyTypeName: MenuSceneProxy, Assembly-CSharp
-        m_MethodName: LoadMenu
+      - m_Target: {fileID: 999999004}
+        m_TargetAssemblyTypeName: MenuManager, Assembly-CSharp
+        m_MethodName: NewGame
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -20415,13 +20427,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 1698472952}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 502b12b1d65e4a34bb7ae32dc989e8ff, type: 3}
+  m_Script: {fileID: 11500000, guid: 2f64501f81ee78346a155e30ad7400b1, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::InteractPC
-  playerCamera: {fileID: 1640825934}
-  objCam: {fileID: 0}
-  panelToOpen: {fileID: 0}
-  closeAutomatically: 1
+  m_EditorClassIdentifier: Assembly-CSharp::InteractNote
+  noteUI: {fileID: 5862833077174154772}
   highlightValue: 0.01
   normalValue: 0
   propertyName: _OutlineSize
@@ -26380,7 +26389,7 @@ RectTransform:
   m_Father: {fileID: 380429379}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 20, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -27432,7 +27441,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0.00059682224, y: 0}
-  m_SizeDelta: {x: -559.0609, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &2020634133
 MonoBehaviour:
