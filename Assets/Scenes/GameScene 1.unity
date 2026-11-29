@@ -4155,7 +4155,61 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DefeatScreenPanel
   animationImage: {fileID: 1587406989}
   animationFrames: []
-  framesPerSecond: 12
+  defeatAnimationFrames:
+  - {fileID: 8858297763914416140, guid: 9f8b3e0aae10ccc45a8c22153d156931, type: 3}
+  - {fileID: 3686617007215668386, guid: 9f8b3e0aae10ccc45a8c22153d156931, type: 3}
+  - {fileID: -8725396843491080463, guid: 9f8b3e0aae10ccc45a8c22153d156931, type: 3}
+  - {fileID: -4435991760948467104, guid: 9f8b3e0aae10ccc45a8c22153d156931, type: 3}
+  - {fileID: -1474469804187093123, guid: 9f8b3e0aae10ccc45a8c22153d156931, type: 3}
+  - {fileID: -7174557428756484941, guid: 9f8b3e0aae10ccc45a8c22153d156931, type: 3}
+  - {fileID: 6027519666438724684, guid: 9f8b3e0aae10ccc45a8c22153d156931, type: 3}
+  - {fileID: -2583716640011178400, guid: 9f8b3e0aae10ccc45a8c22153d156931, type: 3}
+  - {fileID: 147939774553528954, guid: 9f8b3e0aae10ccc45a8c22153d156931, type: 3}
+  - {fileID: 2755639877960406089, guid: 9f8b3e0aae10ccc45a8c22153d156931, type: 3}
+  - {fileID: 1718755835653749388, guid: 9f8b3e0aae10ccc45a8c22153d156931, type: 3}
+  - {fileID: -1161772964905466259, guid: 9f8b3e0aae10ccc45a8c22153d156931, type: 3}
+  - {fileID: -4394086541311832266, guid: 9f8b3e0aae10ccc45a8c22153d156931, type: 3}
+  - {fileID: -5675917852858505979, guid: 9f8b3e0aae10ccc45a8c22153d156931, type: 3}
+  - {fileID: -8795005849814811333, guid: 9f8b3e0aae10ccc45a8c22153d156931, type: 3}
+  - {fileID: -4279703520620245649, guid: 9f8b3e0aae10ccc45a8c22153d156931, type: 3}
+  - {fileID: -4279703520620245649, guid: 9f8b3e0aae10ccc45a8c22153d156931, type: 3}
+  - {fileID: -7326034731322430705, guid: 9f8b3e0aae10ccc45a8c22153d156931, type: 3}
+  - {fileID: 4997201235916599472, guid: 9f8b3e0aae10ccc45a8c22153d156931, type: 3}
+  - {fileID: 5977676420150759765, guid: 9f8b3e0aae10ccc45a8c22153d156931, type: 3}
+  - {fileID: -4311417679713866440, guid: 9f8b3e0aae10ccc45a8c22153d156931, type: 3}
+  - {fileID: -801179267449911354, guid: 9f8b3e0aae10ccc45a8c22153d156931, type: 3}
+  victoryAnimationFrames:
+  - {fileID: -903608711299183629, guid: 4021e0364fa4ae344983a0f12ace04ca, type: 3}
+  - {fileID: 7191312738818394108, guid: 4021e0364fa4ae344983a0f12ace04ca, type: 3}
+  - {fileID: -1768426085192408278, guid: 4021e0364fa4ae344983a0f12ace04ca, type: 3}
+  - {fileID: 2609417988007939298, guid: 4021e0364fa4ae344983a0f12ace04ca, type: 3}
+  - {fileID: -3908442504950987800, guid: 4021e0364fa4ae344983a0f12ace04ca, type: 3}
+  - {fileID: 91516972206931186, guid: 4021e0364fa4ae344983a0f12ace04ca, type: 3}
+  - {fileID: -5238682566550690168, guid: 4021e0364fa4ae344983a0f12ace04ca, type: 3}
+  - {fileID: -1842053150647235678, guid: 4021e0364fa4ae344983a0f12ace04ca, type: 3}
+  - {fileID: 1481902984978138340, guid: 4021e0364fa4ae344983a0f12ace04ca, type: 3}
+  - {fileID: -6416036824499666205, guid: 4021e0364fa4ae344983a0f12ace04ca, type: 3}
+  - {fileID: 4361740701005891022, guid: 4021e0364fa4ae344983a0f12ace04ca, type: 3}
+  - {fileID: -541191992498252521, guid: 4021e0364fa4ae344983a0f12ace04ca, type: 3}
+  - {fileID: -5604457446537358793, guid: 4021e0364fa4ae344983a0f12ace04ca, type: 3}
+  - {fileID: -8154946004350351010, guid: 4021e0364fa4ae344983a0f12ace04ca, type: 3}
+  - {fileID: 4353273187706669828, guid: 4021e0364fa4ae344983a0f12ace04ca, type: 3}
+  - {fileID: 1240524325521054513, guid: 4021e0364fa4ae344983a0f12ace04ca, type: 3}
+  - {fileID: -4066841377945977858, guid: 4021e0364fa4ae344983a0f12ace04ca, type: 3}
+  - {fileID: 2171107632606883636, guid: 4021e0364fa4ae344983a0f12ace04ca, type: 3}
+  - {fileID: -5944953501088803052, guid: 4021e0364fa4ae344983a0f12ace04ca, type: 3}
+  - {fileID: -8019856495030588589, guid: 4021e0364fa4ae344983a0f12ace04ca, type: 3}
+  - {fileID: 1623204591793156298, guid: 4021e0364fa4ae344983a0f12ace04ca, type: 3}
+  - {fileID: -726856916323832490, guid: 4021e0364fa4ae344983a0f12ace04ca, type: 3}
+  - {fileID: 2999694239588421641, guid: 4021e0364fa4ae344983a0f12ace04ca, type: 3}
+  - {fileID: -3222355694210602637, guid: 4021e0364fa4ae344983a0f12ace04ca, type: 3}
+  - {fileID: 3154384621384225152, guid: 4021e0364fa4ae344983a0f12ace04ca, type: 3}
+  - {fileID: -8994576339870911040, guid: 4021e0364fa4ae344983a0f12ace04ca, type: 3}
+  - {fileID: 709682906503333753, guid: 4021e0364fa4ae344983a0f12ace04ca, type: 3}
+  - {fileID: 4532326425997352235, guid: 4021e0364fa4ae344983a0f12ace04ca, type: 3}
+  - {fileID: 5619056123108028371, guid: 4021e0364fa4ae344983a0f12ace04ca, type: 3}
+  - {fileID: -7842810514500333714, guid: 4021e0364fa4ae344983a0f12ace04ca, type: 3}
+  framesPerSecond: 5
   loopAnimation: 1
   titleText: {fileID: 1756857989}
   subtitleText: {fileID: 1285807366}
@@ -12079,7 +12133,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -0.000038147, y: -392}
+  m_AnchoredPosition: {x: -447.25, y: 164}
   m_SizeDelta: {x: 406.7643, y: 131.2859}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &996403827
@@ -13995,7 +14049,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -0.000052929, y: -176}
+  m_AnchoredPosition: {x: -447.24, y: 359.79}
   m_SizeDelta: {x: 406.76, y: 131.29}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1169231121
@@ -14889,7 +14943,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 11.893, y: 219}
+  m_AnchoredPosition: {x: 625, y: 219}
   m_SizeDelta: {x: 601.1406, y: 150.2852}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1285807366
@@ -17919,7 +17973,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0, b: 0, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1

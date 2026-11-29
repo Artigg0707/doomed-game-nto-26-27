@@ -9,9 +9,14 @@ public class DefeatScreenPanel : MonoBehaviour
 
     [Header("Анимация Aseprite")]
     [SerializeField] private Image animationImage;
-    [SerializeField] private Sprite[] animationFrames;
+    [SerializeField] private Sprite[] animationFrames;          // общие кадры (используются, если ниже не задано специфичное)
+    [SerializeField] private Sprite[] defeatAnimationFrames;    // кадры анимации поражения — проигрывается 1 раз
+    [SerializeField] private Sprite[] victoryAnimationFrames;   // кадры анимации победы — проигрывается 1 раз
     [SerializeField, Min(0f)] private float framesPerSecond = 12f;
     [SerializeField] private bool loopAnimation = true;
+
+    private Sprite[] _currentFrames;
+    private bool _currentLoop;
 
     [Header("Текст")]
     [SerializeField] private TMP_Text titleText;
@@ -56,15 +61,20 @@ public class DefeatScreenPanel : MonoBehaviour
         ApplyFrame();
     }
 
+    private Sprite[] ActiveFrames => _currentFrames ?? animationFrames;
+
     private void Update()
     {
-        if (animationFrames == null ||
-            animationFrames.Length == 0 ||
+        var frames = ActiveFrames;
+        if (frames == null ||
+            frames.Length == 0 ||
             framesPerSecond <= 0f)
             return;
 
-        if (!loopAnimation &&
-            frameIndex >= animationFrames.Length - 1)
+        bool loop = _currentLoop;
+
+        if (!loop &&
+            frameIndex >= frames.Length - 1)
             return;
 
         frameTimer += Time.unscaledDeltaTime;
@@ -75,11 +85,11 @@ public class DefeatScreenPanel : MonoBehaviour
             frameTimer -= frameDuration;
             frameIndex++;
 
-            if (frameIndex >= animationFrames.Length)
+            if (frameIndex >= frames.Length)
             {
-                frameIndex = loopAnimation
+                frameIndex = loop
                     ? 0
-                    : animationFrames.Length - 1;
+                    : frames.Length - 1;
             }
 
             ApplyFrame();
@@ -88,6 +98,8 @@ public class DefeatScreenPanel : MonoBehaviour
 
     public void Show()
     {
+        SelectAnimation(defeatAnimationFrames, false);
+
         if (titleText != null)
             titleText.text = "ПОРАЖЕНИЕ";
 
@@ -99,6 +111,8 @@ public class DefeatScreenPanel : MonoBehaviour
 
     public void ShowVictory()
     {
+        SelectAnimation(victoryAnimationFrames, true);
+
         if (titleText != null)
             titleText.text = "ПОБЕДА";
 
@@ -110,6 +124,8 @@ public class DefeatScreenPanel : MonoBehaviour
 
     public void ShowCustomDefeatReason(string reason, string subtitle = null)
     {
+        SelectAnimation(defeatAnimationFrames, false);
+
         if (titleText != null)
             titleText.text = reason;
 
@@ -126,6 +142,8 @@ public class DefeatScreenPanel : MonoBehaviour
 
     public void ShowVictoryWithStory(int daysSurvived, int survivorsCount, int deathsCount, int exiledCount)
     {
+        SelectAnimation(victoryAnimationFrames, true);
+
         if (titleText != null)
             titleText.text = "ПОБЕДА";
 
@@ -156,6 +174,8 @@ public class DefeatScreenPanel : MonoBehaviour
 
     public void ShowDefeatWithStory(int daysSurvived, int survivorsCount, int deathsCount, int exiledCount, string defeatReason)
     {
+        SelectAnimation(defeatAnimationFrames, false);
+
         if (titleText != null)
             titleText.text = defeatReason;
 
@@ -200,17 +220,32 @@ public class DefeatScreenPanel : MonoBehaviour
 
     private void ApplyFrame()
     {
-        if (animationImage == null ||
-            animationFrames == null ||
-            animationFrames.Length == 0)
+        if (animationImage == null)
+            return;
+
+        var frames = ActiveFrames;
+        if (frames == null || frames.Length == 0)
             return;
 
         frameIndex = Mathf.Clamp(
             frameIndex,
             0,
-            animationFrames.Length - 1);
-        animationImage.sprite = animationFrames[frameIndex];
+            frames.Length - 1);
+        animationImage.sprite = frames[frameIndex];
         animationImage.enabled = animationImage.sprite != null;
+    }
+
+    /// <summary>
+    /// Выбрать набор кадров и режим воспроизведения перед показом панели.
+    /// loop = false — анимация проигрывается один раз и останавливается на последнем кадре.
+    /// </summary>
+    private void SelectAnimation(Sprite[] frames, bool loop)
+    {
+        _currentFrames = frames;
+        _currentLoop = loop;
+        frameIndex = 0;
+        frameTimer = 0f;
+        ApplyFrame();
     }
 
     public void RestartGame()
