@@ -8,4 +8,9 @@ public class ChangeScene : MonoBehaviour
     {
         SceneManager.LoadScene(numScene);
     }
+
+    public void ChangeCorrectScene(int num)
+    {
+        SceneManager.LoadScene(num);
+    }
 }
