@@ -1,6 +1,7 @@
 
 using Unity.Cinemachine;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 public class CinemachineCursorLook : MonoBehaviour
 {
@@ -34,6 +35,11 @@ public class CinemachineCursorLook : MonoBehaviour
 
     void Update()
     {
+        // Если курсор над элементом интерфейса (например, кнопкой «крестик»),
+        // не крутим камеру, иначе клик «проскакивает» сквозь UI на сцену.
+        if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
+            return;
+
         _cursPosition = Input.mousePosition;
 
         _normalizedX = (_cursPosition.x - Screen.width / 2f) / (Screen.width / 2f);

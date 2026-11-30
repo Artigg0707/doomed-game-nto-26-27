@@ -111,6 +111,26 @@ public class BedSleepTrigger : MonoBehaviour
             return;
         }
 
+        if (GameConditions.Instance != null)
+        {
+            bool generatorBroken = GameConditions.Instance.generatorIsBroken;
+            bool hasNote = GameConditions.Instance.hasNoteUnderDoor;
+
+            if (generatorBroken || hasNote)
+            {
+                string message;
+                if (generatorBroken && hasNote)
+                    message = "Генератор сломан, и под дверью записка.\nВы не можете спокойно заснуть.";
+                else if (generatorBroken)
+                    message = "Генератор сломан.\nВы не можете спокойно заснуть.";
+                else
+                    message = "Под дверью записка.\nВы не можете спокойно заснуть.";
+
+                WarningPanel.Instance.Show(message);
+                return;
+            }
+        }
+
         _defeatOccurred = false;
         _victoryOccurred = false;
         Debug.Log("[BedSleepTrigger] Нажата кнопка Спать, начинаем последовательность сна.");

@@ -148,6 +148,8 @@ public class ResourceManager : MonoBehaviour
             return;
 
         resourceData.generatorBroken = true;
+        if (GameConditions.Instance != null)
+            GameConditions.Instance.generatorIsBroken = true;
         OnResourcesChanged?.Invoke();
     }
 
@@ -160,6 +162,8 @@ public class ResourceManager : MonoBehaviour
             return;
 
         resourceData.generatorBroken = false;
+        if (GameConditions.Instance != null)
+            GameConditions.Instance.generatorIsBroken = false;
         OnResourcesChanged?.Invoke();
     }
 

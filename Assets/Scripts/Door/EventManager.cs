@@ -60,6 +60,9 @@ public class EventManager : MonoBehaviour
         _noteResolvedToday = false;
         _activeNote = null;
 
+        if (GameConditions.Instance != null)
+            GameConditions.Instance.hasNoteUnderDoor = false;
+
         bool scheduledFound = false;
         foreach (var note in notes)
         {
@@ -67,6 +70,8 @@ public class EventManager : MonoBehaviour
             {
                 _activeNote = note;
                 scheduledFound = true;
+                if (GameConditions.Instance != null)
+                    GameConditions.Instance.hasNoteUnderDoor = true;
                 break;
             }
         }
@@ -81,6 +86,8 @@ public class EventManager : MonoBehaviour
                     if (UnityEngine.Random.Range(0, 100) < note.randomChance)
                     {
                         _activeNote = note;
+                        if (GameConditions.Instance != null)
+                            GameConditions.Instance.hasNoteUnderDoor = true;
                         break;
                     }
                 }
@@ -102,6 +109,8 @@ public class EventManager : MonoBehaviour
     {
         _noteResolvedToday = true;
         _activeNote = null;
+        if (GameConditions.Instance != null)
+            GameConditions.Instance.hasNoteUnderDoor = false;
     }
 
     public List<string> GetMorningLinesForDay(int day)
