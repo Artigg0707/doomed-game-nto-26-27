@@ -268,15 +268,7 @@ public class BedSleepTrigger : MonoBehaviour
                         string healthState = c.health >= 75 ? "здоров" : (c.health >= 35 ? "ранен" : "при смерти");
                         _pendingReport.survivalChanges.Add($"{c.fullName}: {foodState}, {waterState}, {c.health} HP, мораль {c.morale} ({healthState}).");
 
-                        if (c.daysWithoutFood == 1)
-                            _pendingReport.survivalChanges.Add("  -> мораль -10 (голод 1 день)");
-                        else if (c.daysWithoutFood >= 2)
-                            _pendingReport.survivalChanges.Add("  -> Истощен! -25 HP, -20 мораль.");
 
-                        if (c.daysWithoutWater == 1)
-                            _pendingReport.survivalChanges.Add("  -> мораль -15 (жажда 1 день)");
-                        else if (c.daysWithoutWater >= 2)
-                            _pendingReport.survivalChanges.Add("  -> Обезвоживание! -40 HP.");
                     }
 
                     if (resources != null)

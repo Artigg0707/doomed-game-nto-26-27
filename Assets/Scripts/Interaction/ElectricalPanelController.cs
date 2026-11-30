@@ -193,7 +193,7 @@ public class ElectricalPanelController : MonoBehaviour
             {
                 resourceManager.BreakGenerator();
                 report.specialEvents.Add(
-                    $"Ночью генератор сломался (шанс {breakdownChance:F0}%).");
+                    $"<color=#FF0000>Ночью генератор сломался (шанс {breakdownChance:F0}%).</color>");
                 Debug.Log("Генератор сломался ночью.", this);
                 OnGeneratorStatusChanged?.Invoke();
             }

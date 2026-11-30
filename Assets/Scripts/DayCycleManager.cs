@@ -121,6 +121,8 @@ public class DayCycleManager : MonoBehaviour
             newDay = CurrentDay + 1,
             fuelConsumed = fuelConsumed,
             generatorWorked = generatorWasOn && !resources.GeneratorBroken && fuelConsumed,
+            generatorWasOn = generatorWasOn,
+            generatorBroken = resources.GeneratorBroken,
             temperatureBefore = temperatureBefore,
             temperatureAfter = resources.TemperatureLevel
         };
@@ -289,15 +291,17 @@ public class DayCycleManager : MonoBehaviour
                 report.survivalChanges.Add(GetCharacterStatus(character));
                 
                 var hungerRow = GetPenaltyRow(survivalConfig?.hungerPenalties, character.daysWithoutFood);
+                int hungerHpDmg = 0;
+                int hungerMoraleDmg = 0;
                 if (hungerRow != null)
                 {
+                    hungerHpDmg = hungerRow.healthDamage;
+                    hungerMoraleDmg = hungerRow.moralePenalty;
                     if (hungerRow.moralePenalty != 0 || hungerRow.healthDamage != 0)
                     {
                         character.morale -= hungerRow.moralePenalty;
                         character.health -= hungerRow.healthDamage;
                     }
-
-                    report.survivalChanges.Add($"  -> {hungerRow.label}.");
 
                     if (hungerRow.lethal && character.health <= 0)
                     {
@@ -310,15 +314,17 @@ public class DayCycleManager : MonoBehaviour
                     continue;
                 
                 var thirstRow = GetPenaltyRow(survivalConfig?.thirstPenalties, character.daysWithoutWater);
+                int thirstHpDmg = 0;
+                int thirstMoraleDmg = 0;
                 if (thirstRow != null)
                 {
+                    thirstHpDmg = thirstRow.healthDamage;
+                    thirstMoraleDmg = thirstRow.moralePenalty;
                     if (thirstRow.moralePenalty != 0 || thirstRow.healthDamage != 0)
                     {
                         character.morale -= thirstRow.moralePenalty;
                         character.health -= thirstRow.healthDamage;
                     }
-
-                    report.survivalChanges.Add($"  -> {thirstRow.label}.");
 
                     if (thirstRow.lethal && character.health <= 0)
                     {
@@ -327,22 +333,31 @@ public class DayCycleManager : MonoBehaviour
                     }
                 }
                 
+                int coldHpDmg = 0;
+                int coldMoraleDmg = 0;
                 if (!character.isDead && IsFreezing(resources.TemperatureLevel))
                 {
-                    int coldDamage = GetColdDamage(resources.TemperatureLevel);
-                    int coldMorale = survivalConfig != null ? survivalConfig.coldMoralePenalty : 10;
+                    coldHpDmg = GetColdDamage(resources.TemperatureLevel);
+                    coldMoraleDmg = survivalConfig != null ? survivalConfig.coldMoralePenalty : 10;
 
-                    character.health -= coldDamage;
-                    character.morale -= coldMorale;
-
-                    report.survivalChanges.Add(
-                        $"  -> Мороз, −{coldDamage} HP, −{coldMorale} мораль.");
+                    character.health -= coldHpDmg;
+                    character.morale -= coldMoraleDmg;
 
                     if (character.health <= 0)
                     {
                         character.isDead = true;
                         report.deaths.Add(character.fullName);
                     }
+                }
+
+                int totalHpDmg = hungerHpDmg + thirstHpDmg + coldHpDmg;
+                int totalMoraleDmg = hungerMoraleDmg + thirstMoraleDmg + coldMoraleDmg;
+                if (totalHpDmg > 0 || totalMoraleDmg > 0)
+                {
+                    string hpPart = totalHpDmg > 0 ? $"<color=#FF0000>−{totalHpDmg} HP</color>" : "";
+                    string moralePart = totalMoraleDmg > 0 ? $"<color=#FF00FF>−{totalMoraleDmg} мораль</color>" : "";
+                    string separator = hpPart.Length > 0 && moralePart.Length > 0 ? ", " : "";
+                    report.survivalChanges.Add($"  -> {hpPart}{separator}{moralePart}.");
                 }
                 
                 if (!character.isDead)
@@ -368,7 +383,7 @@ public class DayCycleManager : MonoBehaviour
 
                         string recoverySource = foodRecovery && waterRecovery ? "еду и воду" : (foodRecovery ? "еду" : "воду");
                         report.survivalChanges.Add(
-                            $"  -> Восстановление после сна ({recoverySource}): +5 HP, +5 morale.");
+                            $"  -> Восстановление после сна ({recoverySource}): <color=#00CC00>+5 HP</color>, <color=#0000CC>+5 morale</color>.");
                     }
                 }
             }
@@ -432,7 +447,7 @@ public class DayCycleManager : MonoBehaviour
             character.morale -= penalty;
 
             report.survivalChanges.Add(
-                $"{character.fullName}: мораль −{penalty} " +
+                $"{character.fullName}: <color=#FFA500>мораль −{penalty}</color> " +
                 $"из-за смерти жителей (множитель населения ×{populationMultiplier}).");
         }
     }

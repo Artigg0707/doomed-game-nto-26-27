@@ -65,19 +65,19 @@ public class SurvivalConfig : ScriptableObject
     public List<SurvivalPenaltyRow> hungerPenalties = new List<SurvivalPenaltyRow>(4)
     {
         new SurvivalPenaltyRow { day = 1, label = "Голод 1 день (без штрафа)" },
-        new SurvivalPenaltyRow { day = 2, moralePenalty = 5, label = "мораль −5 (голод 2 дня)" },
-        new SurvivalPenaltyRow { day = 3, moralePenalty = 10, healthDamage = 10, label = "Истощен! −10 HP, −10 мораль" },
-        new SurvivalPenaltyRow { day = 4, moralePenalty = 15, healthDamage = 15, lethal = true, label = "Критический голод! −15 HP, −15 мораль" },
+        new SurvivalPenaltyRow { day = 2, moralePenalty = 5, label = "<color=#FFA500>мораль −5</color> (голод 2 дня)" },
+        new SurvivalPenaltyRow { day = 3, moralePenalty = 10, healthDamage = 10, label = "Истощен! <color=#FF0000>−10 HP</color>, <color=#FFA500>−10 мораль</color>" },
+        new SurvivalPenaltyRow { day = 4, moralePenalty = 15, healthDamage = 15, lethal = true, label = "Критический голод! <color=#FF0000>−15 HP</color>, <color=#FFA500>−15 мораль</color>" },
     };
 
     [Header("Жажда")]
     [Tooltip("Штрафы по дням без воды. Если текущего дня нет в списке, берётся последняя подходящая строка.")]
     public List<SurvivalPenaltyRow> thirstPenalties = new List<SurvivalPenaltyRow>(4)
     {
-        new SurvivalPenaltyRow { day = 1, moralePenalty = 5, label = "мораль −5 (жажда 1 день)" },
-        new SurvivalPenaltyRow { day = 2, healthDamage = 5, moralePenalty = 10, label = "Обезвоживание: −5 HP, −10 мораль" },
-        new SurvivalPenaltyRow { day = 3, healthDamage = 15, moralePenalty = 15, label = "Сильное обезвоживание: −15 HP, −15 мораль" },
-        new SurvivalPenaltyRow { day = 4, healthDamage = 20, moralePenalty = 15, lethal = true, label = "Критическое обезвоживание: −20 HP, −15 мораль" },
+        new SurvivalPenaltyRow { day = 1, moralePenalty = 5, label = "<color=#FFA500>мораль −5</color> (жажда 1 день)" },
+        new SurvivalPenaltyRow { day = 2, healthDamage = 5, moralePenalty = 10, label = "Обезвоживание: <color=#FF0000>−5 HP</color>, <color=#FFA500>−10 мораль</color>" },
+        new SurvivalPenaltyRow { day = 3, healthDamage = 15, moralePenalty = 15, label = "Сильное обезвоживание: <color=#FF0000>−15 HP</color>, <color=#FFA500>−15 мораль</color>" },
+        new SurvivalPenaltyRow { day = 4, healthDamage = 20, moralePenalty = 15, lethal = true, label = "Критическое обезвоживание: <color=#FF0000>−20 HP</color>, <color=#FFA500>−15 мораль</color>" },
     };
 
     [Header("Холод")]

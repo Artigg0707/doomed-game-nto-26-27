@@ -86,19 +86,6 @@ public class MorningReportPanel : MonoBehaviour
     {
         var sb = new StringBuilder();
 
-        sb.AppendLine($"День {r.completedDay} закончен. Наступает день {r.newDay}.");
-        sb.AppendLine();
-
-        
-        if (r.fuelConsumed)
-            sb.AppendLine("Генератор проработал всю ночь. Потрачено 1 канистру топлива.");
-        else
-            sb.AppendLine("Топлива не хватило. Генератор отключён, бункер замерзает.");
-
-        sb.AppendLine($"Температура в бункере: {r.temperatureBefore} -> {r.temperatureAfter}");
-        sb.AppendLine();
-
-        
         sb.AppendLine("Запасы на складе:");
         if (r.resourceChanges.Count > 0)
         {
@@ -112,7 +99,34 @@ public class MorningReportPanel : MonoBehaviour
 
         sb.AppendLine();
 
-        
+        if (!r.fuelConsumed)
+        {
+            if (r.generatorBroken)
+                sb.AppendLine("<color=#FF0000>Генератор сломан. Будем чинить утром.</color>");
+            else if (!r.generatorWasOn)
+                sb.AppendLine("<color=#FF0000>Генератор выключен. Бункер остывает.</color>");
+            else
+                sb.AppendLine("<color=#FF0000>Топлива не хватило. Генератор отключён, бункер замерзает.</color>");
+        }
+
+        if (EventManager.Instance != null && EventManager.Instance.HasActiveNote())
+            sb.AppendLine("<color=#FF0000>Под дверью записка.</color>");
+
+        if (r.specialEvents.Count > 0)
+        {
+            sb.AppendLine("Особые события:");
+            foreach (var e in r.specialEvents)
+                sb.AppendLine("• " + e);
+        }
+
+        sb.AppendLine(r.GetSummaryLine());
+
+        sb.AppendLine();
+        sb.AppendLine("Заметка коменданта:");
+        sb.AppendLine("• " + GetCommandantComment(r));
+
+        sb.AppendLine();
+
         sb.AppendLine("Состояние жителей:");
         sb.AppendLine();
         var residentLines = FormatResidentLines(r.survivalChanges);
@@ -142,7 +156,6 @@ public class MorningReportPanel : MonoBehaviour
             sb.AppendLine($"\t• {d} ушёл из бункера, не выдержав происходящего.");
         }
 
-        
         if (r.expeditionReturns.Count > 0)
         {
             sb.AppendLine();
@@ -150,24 +163,6 @@ public class MorningReportPanel : MonoBehaviour
             foreach (var e in r.expeditionReturns)
                 sb.AppendLine("• " + e);
         }
-
-        
-        if (r.specialEvents.Count > 0)
-        {
-            sb.AppendLine();
-            sb.AppendLine("Особые события:");
-            foreach (var e in r.specialEvents)
-                sb.AppendLine("• " + e);
-        }
-
-        sb.AppendLine();
-
-        
-        sb.AppendLine(r.GetSummaryLine());
-
-        sb.AppendLine();
-        sb.AppendLine("Заметка коменданта:");
-        sb.AppendLine("• " + GetCommandantComment(r));
 
         return sb.ToString();
     }

@@ -10,6 +10,8 @@ public class NightReportData
 
     public bool fuelConsumed;
     public bool generatorWorked;
+    public bool generatorWasOn;
+    public bool generatorBroken;
     public int temperatureBefore;
     public int temperatureAfter;
 
