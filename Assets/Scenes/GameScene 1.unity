@@ -2560,7 +2560,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: abcdef1234567890abcdef1234567890, type: 2}
   - {fileID: 11400000, guid: 66666666666666666666666666666666, type: 2}
   - {fileID: 11400000, guid: 1234567890abcdef1234567890abcdef, type: 2}
-  - {fileID: 11400000, guid: 11111111111111111111111111111111, type: 2}
+  - {fileID: 0}
   - {fileID: 11400000, guid: 88888888888888888888888888888888, type: 2}
 --- !u!114 &161889494
 MonoBehaviour:
