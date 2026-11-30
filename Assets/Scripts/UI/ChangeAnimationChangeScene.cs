@@ -29,7 +29,18 @@ public class ChangeAnimationChangeScene : MonoBehaviour
 
     public void NewGameAnim()
     {
+        // Перед началом новой игры показываем предупреждение о цели (прожить 10 дней)
+        if (menuManager != null)
+        {
+            menuManager.ShowGoalWarning();
+            return;
+        }
         menuManager.NewGame();
+        changeScene();
+    }
+
+    public void StartGame()
+    {
         changeScene();
     }
 

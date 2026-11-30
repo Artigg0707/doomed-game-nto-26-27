@@ -39,6 +39,21 @@ public class MenuSceneProxy : MonoBehaviour
         MenuManager.Instance?.HideEndlessWarning();
     }
 
+    public void ShowGoalWarning()
+    {
+        MenuManager.Instance?.ShowGoalWarning();
+    }
+
+    public void ConfirmGoal()
+    {
+        MenuManager.Instance?.ConfirmGoal();
+    }
+
+    public void HideGoalWarning()
+    {
+        MenuManager.Instance?.HideGoalWarning();
+    }
+
     public void ConfirmEndless()
     {
         MenuManager.Instance?.ConfirmEndless();

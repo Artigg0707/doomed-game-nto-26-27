@@ -12258,6 +12258,7 @@ MonoBehaviour:
   saveSlot: save1
   settingsPanel: {fileID: 189379538}
   endlessWarningPanel: {fileID: 0}
+  goalWarningPanel: {fileID: 0}
   musicSlider: {fileID: 1766361800}
 --- !u!1 &1005018849
 GameObject:

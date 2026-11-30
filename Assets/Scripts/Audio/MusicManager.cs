@@ -217,12 +217,15 @@ namespace DoomedGame.Audio
 
         private MusicTrack FindTrack(MusicCategory category)
         {
+            var candidates = new List<MusicTrack>();
             foreach (var t in musicTracks)
             {
                 if (t != null && t.category == category && t.clip != null)
-                    return t;
+                    candidates.Add(t);
             }
-            return null;
+            if (candidates.Count == 0) return null;
+            // Случайный трек из категории — чтобы музыка не repeats по кругу одинаково
+            return candidates[UnityEngine.Random.Range(0, candidates.Count)];
         }
 
         private bool IsSameTrackPlaying(MusicTrack track)

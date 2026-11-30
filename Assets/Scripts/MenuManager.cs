@@ -26,6 +26,9 @@ public class MenuManager : MonoBehaviour
     [SerializeField]
     private GameObject endlessWarningPanel;
 
+    [SerializeField]
+    private GameObject goalWarningPanel;
+
     [Header("Громкость музыки")]
     [Tooltip("Слайдер громкости музыки на панели настроек")]
     [SerializeField]
@@ -189,5 +192,34 @@ public class MenuManager : MonoBehaviour
         {
             endlessWarningPanel.SetActive(false);
         }
+    }
+
+    public void ShowGoalWarning()
+    {
+        if (goalWarningPanel != null)
+        {
+            goalWarningPanel.SetActive(true);
+        }
+    }
+
+    public void HideGoalWarning()
+    {
+        if (goalWarningPanel != null)
+        {
+            goalWarningPanel.SetActive(false);
+        }
+    }
+
+    public void ConfirmGoal()
+    {
+        HideGoalWarning();
+        NewGame();
+
+        // Запускаем переход на игровую сцену (как при подтверждении бесконечного режима)
+        var sceneChanger = FindObjectOfType<ChangeAnimationChangeScene>();
+        if (sceneChanger != null)
+            sceneChanger.StartGame();
+        else
+            SceneManager.LoadScene(gameSceneName);
     }
 }
