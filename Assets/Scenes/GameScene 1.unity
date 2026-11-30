@@ -7009,6 +7009,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 132756e3d8147f6448064cb2453f3cb2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Quit
+  menuPanel: {fileID: 809457913}
 --- !u!1001 &567684924
 PrefabInstance:
   m_ObjectHideFlags: 0
