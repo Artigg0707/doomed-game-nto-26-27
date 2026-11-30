@@ -1,10 +1,6 @@
 using UnityEngine;
 
-/// <summary>
-/// Вешается на кнопку NewDay. Перед засыпанием проверяет условия:
-/// если генератор сломан или есть записка под дверью — показывает окно предупреждения.
-/// После нажатия ОК запускает существующий BedSleepTrigger.OnSleepButtonClicked().
-/// </summary>
+
 public class NewDaySleepGate : MonoBehaviour
 {
     [Header("Ссылки")]
@@ -17,9 +13,7 @@ public class NewDaySleepGate : MonoBehaviour
     [Tooltip("Объект WarningPanel со сцены")]
     [SerializeField] private WarningPanel warningPanel;
 
-    /// <summary>
-    /// Вызывается из события OnClick кнопки NewDay вместо прямого вызова сна.
-    /// </summary>
+
     public void OnNewDayClicked()
     {
         if (sleepTrigger == null)
@@ -50,7 +44,7 @@ public class NewDaySleepGate : MonoBehaviour
 
             warningPanel.Show(message, () =>
             {
-                // После нажатия кнопки «ОК» — разрешаем спать
+               
                 sleepTrigger.OnSleepButtonClicked();
             });
         }

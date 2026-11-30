@@ -9,9 +9,9 @@ public class DefeatScreenPanel : MonoBehaviour
 
     [Header("Анимация Aseprite")]
     [SerializeField] private Image animationImage;
-    [SerializeField] private Sprite[] animationFrames;          // общие кадры (используются, если ниже не задано специфичное)
-    [SerializeField] private Sprite[] defeatAnimationFrames;    // кадры анимации поражения — проигрывается 1 раз
-    [SerializeField] private Sprite[] victoryAnimationFrames;   // кадры анимации победы — проигрывается 1 раз
+    [SerializeField] private Sprite[] animationFrames;       
+    [SerializeField] private Sprite[] defeatAnimationFrames;   
+    [SerializeField] private Sprite[] victoryAnimationFrames;  
     [SerializeField, Min(0f)] private float framesPerSecond = 12f;
     [SerializeField] private bool loopAnimation = true;
 
@@ -234,11 +234,7 @@ public class DefeatScreenPanel : MonoBehaviour
         animationImage.sprite = frames[frameIndex];
         animationImage.enabled = animationImage.sprite != null;
     }
-
-    /// <summary>
-    /// Выбрать набор кадров и режим воспроизведения перед показом панели.
-    /// loop = false — анимация проигрывается один раз и останавливается на последнем кадре.
-    /// </summary>
+    
     private void SelectAnimation(Sprite[] frames, bool loop)
     {
         _currentFrames = frames;

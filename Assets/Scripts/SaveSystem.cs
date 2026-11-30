@@ -335,8 +335,7 @@ public class SaveSystem : MonoBehaviour
             var pos = player.transform.position;
             data.playerPosition = new Vector3SaveData { x = pos.x, y = pos.y, z = pos.z };
         }
-
-        // Сохраняем позиции карточек персонажей на доске
+        
         var cardDrags = FindObjectsOfType<CharacterCardDrag>();
         if (cardDrags != null && cardDrags.Length > 0)
         {
@@ -417,8 +416,7 @@ public class SaveSystem : MonoBehaviour
                 loadedCharacters.Add(c);
             }
             cm.ReloadCharacters(loadedCharacters);
-
-            // Восстанавливаем позиции карточек на доске
+            
             if (data.cardPositions != null)
             {
                 var cardDrags = FindObjectsOfType<CharacterCardDrag>();

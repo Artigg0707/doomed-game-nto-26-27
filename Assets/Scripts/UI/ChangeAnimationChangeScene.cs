@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 public class ChangeAnimationChangeScene : MonoBehaviour
 {
@@ -9,7 +10,8 @@ public class ChangeAnimationChangeScene : MonoBehaviour
     private bool startContinue = false;
     void Update()
     {
-        if (Input.GetMouseButtonDown(1) && startContinue == false)
+        if (Input.GetMouseButtonDown(1) && startContinue == false &&
+            (EventSystem.current == null || !EventSystem.current.IsPointerOverGameObject()))
         {
             startContinue = true;
             ChangeScene.numScene = nextScene;
@@ -29,7 +31,6 @@ public class ChangeAnimationChangeScene : MonoBehaviour
 
     public void NewGameAnim()
     {
-        // Перед началом новой игры показываем предупреждение о цели (прожить 10 дней)
         if (menuManager != null)
         {
             menuManager.ShowGoalWarning();

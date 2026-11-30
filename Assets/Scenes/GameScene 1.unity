@@ -5005,7 +5005,6 @@ GameObject:
   - component: {fileID: 375114014}
   - component: {fileID: 375114013}
   - component: {fileID: 375114012}
-  - component: {fileID: 375114015}
   m_Layer: 0
   m_Name: NewDay
   m_TagString: Untagged
@@ -5089,9 +5088,9 @@ MonoBehaviour:
           m_StringArgument: Bed
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 375114015}
-        m_TargetAssemblyTypeName: NewDaySleepGate, Assembly-CSharp
-        m_MethodName: OnNewDayClicked
+      - m_Target: {fileID: 481868391}
+        m_TargetAssemblyTypeName: BedSleepTrigger, Assembly-CSharp
+        m_MethodName: OnSleepButtonClicked
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -5139,21 +5138,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 375114010}
   m_CullTransparentMesh: 1
---- !u!114 &375114015
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 375114010}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c45714014b585ca45a66e346a1e401ae, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::NewDaySleepGate
-  sleepTrigger: {fileID: 481868391}
-  conditions: {fileID: 999999005}
-  warningPanel: {fileID: 734235032}
 --- !u!1 &380429378
 GameObject:
   m_ObjectHideFlags: 0
@@ -6512,6 +6496,8 @@ MonoBehaviour:
   defeatScreenPanel: {fileID: 0}
   fadePanel: {fileID: 1198264632}
   characterManager: {fileID: 161889489}
+  gameConditions: {fileID: 999999005}
+  warningPanel: {fileID: 734235032}
   fadeDuration: 1
 --- !u!4 &481868394 stripped
 Transform:
@@ -8889,7 +8875,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &734235029
 RectTransform:
   m_ObjectHideFlags: 0
@@ -12538,6 +12524,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameConditions
   generatorIsBroken: 0
   hasNoteUnderDoor: 0
+  sleepWarningShownToday: 0
 --- !u!1 &1005018849
 GameObject:
   m_ObjectHideFlags: 0

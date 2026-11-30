@@ -166,12 +166,7 @@ public class MorningReportPanel : MonoBehaviour
 
         return sb.ToString();
     }
-
-    /// <summary>
-    /// Сворачивает строки состояния жителей: основная строка «Имя: …» и все
-    /// следующие «-> …» строки объединяются в одну строку на человека,
-    /// чтобы в отчёте не было разорванных записей и лишних символов.
-    /// </summary>
+    
     private List<string> FormatResidentLines(List<string> survivalChanges)
     {
         var result = new List<string>();
@@ -208,7 +203,6 @@ public class MorningReportPanel : MonoBehaviour
             }
             else
             {
-                // Строка без имени — записываем как отдельную запись
                 Flush();
                 result.Add(line);
             }

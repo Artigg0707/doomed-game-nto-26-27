@@ -61,7 +61,10 @@ public class EventManager : MonoBehaviour
         _activeNote = null;
 
         if (GameConditions.Instance != null)
+        {
             GameConditions.Instance.hasNoteUnderDoor = false;
+            GameConditions.Instance.sleepWarningShownToday = false;
+        }
 
         bool scheduledFound = false;
         foreach (var note in notes)

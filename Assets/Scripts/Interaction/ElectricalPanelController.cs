@@ -15,8 +15,7 @@ public class ElectricalPanelController : MonoBehaviour
     [SerializeField] private SurvivalConfig survivalConfig;
 
     [Header("Настройки генератора")]
-
-    // Read-only properties with survival-config priority; built-in defaults are used if config is missing.
+    
     private int BaseBreakdownChancePercent =>
         survivalConfig != null ? survivalConfig.baseBreakdownChancePercent : 15;
     private int BaseRepairSuccessChancePercent =>

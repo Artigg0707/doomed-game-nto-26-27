@@ -13,27 +13,27 @@ MonoBehaviour:
   m_Name: DoorNote_Bunker
   m_EditorClassIdentifier: Assembly-CSharp::DoorNoteData
   spawnType: 0
-  title: "\u0421\u0442\u0430\u043d\u0434\u0430\u0440\u0442\u044b \u0431\u0443\u043d\u043a\u0435\u0440\u0430"
-  text: "\u041d\u0435 \u0431\u0435\u0441\u043f\u043e\u043a\u043e\u0439\u0442\u0435, \u0431\u0443\u043d\u043a\u0435\u0440 \u043f\u043e\u0441\u0442\u0440\u043e\u0435\u043d \u043f\u043e \u0432\u0441\u0435\u043c \u0441\u0442\u0430\u043d\u0434\u0430\u0440\u0442\u0430\u043c XXXX \u0433\u043e\u0434\u0430. \u0410 \u0441\u0435\u0439\u0447\u0430\u0441 \u0441\u0435\u0439\u0447\u0430\u0441 \u043d\u0435\u043b\u044c\u0437\u044f \u043f\u0440\u0435\u0434\u0441\u0442\u0430\u0432\u0438\u0442\u044c \u0441\u0435\u0431\u044f, \u0447\u0442\u043e \u043f\u043e\u0434\u043e\u0431\u043d\u043e \u0442\u0430\u043a\u043e\u0435 \u0438\u043d\u0436\u0435\u043d\u0435\u0440\u043d\u043e\u0435 \u0447\u0443\u0434\u043e."
+  title: "Стандарты бункера"
+  text: "Не беспокойтесь, бункер построен по всем стандартам XXXX года. А значит нельзя позволить себе пренебречь таким инженерным чудом."
   triggerDay: 3
   randomChance: 0
-  morningReportLine: "\u0423\u0442\u0440\u0435\u043d\u043d\u044f\u044f \u0441\u0432\u043e\u0434\u043e\u043a\u0430: \u0441\u0442\u0430\u043d\u0434\u0430\u0440\u0442\u044b \u0431\u0443\u043d\u043a\u0435\u0440\u0430 XXXX \u0433\u043e\u0434\u0430."
+  morningReportLine: "Утренняя сводка: стандарты бункера."
   options:
-  - buttonText: "\u041f\u0440\u043e\u0432\u0435\u0440\u0438\u0442\u044c \u0441\u0442\u0430\u043d\u0434\u0430\u0440\u0442\u044b (-1 \u0442\u043e\u043f\u043b\u0438\u0432\u043e, +5 \u043c\u043e\u0440\u0430\u043b\u0438)"
+  - buttonText: "Проверить стандарты (-1 топливо, +5 мораль)"
     deltaFood: 0
     deltaWater: 0
     deltaFuel: -1
     deltaMorale: 5
     hpDamage: 0
     spawnCharacterChance: 0
-  - buttonText: "\u041f\u0440\u043e\u0438\u0433\u043d\u043e\u0440\u0438\u0440\u043e\u0432\u0430\u0442\u044c"
+  - buttonText: "Проигнорировать"
     deltaFood: 0
     deltaWater: 0
     deltaFuel: 0
     deltaMorale: 0
     hpDamage: 0
     spawnCharacterChance: 0
-  - buttonText: "\u0423\u043a\u0440\u0435\u043f\u0438\u0442\u044c \u0431\u0443\u043d\u043a\u0435\u0440 (-2 \u0442\u043e\u043f\u043b\u0438\u0432\u043e, +8 \u043c\u043e\u0440\u0430\u043b\u0438)"
+  - buttonText: "Укрепить бункер (-2 топливо, +8 мораль)"
     deltaFood: 0
     deltaWater: 0
     deltaFuel: -2

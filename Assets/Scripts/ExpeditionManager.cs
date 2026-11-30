@@ -35,7 +35,7 @@ public class ExpeditionManager : MonoBehaviour
 
     
 
-    // Read-only properties with survival-config priority; built-in defaults are used if config is missing.
+   
     private int ReferencePopulation =>
         survivalConfig != null ? survivalConfig.referencePopulation : 5;
     private int ExpeditionDeathChanceIncreasePerMissingPerson =>

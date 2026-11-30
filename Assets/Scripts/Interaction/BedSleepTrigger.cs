@@ -10,6 +10,8 @@ public class BedSleepTrigger : MonoBehaviour
     [SerializeField] private DefeatScreenPanel defeatScreenPanel;
     [SerializeField] private CanvasGroup fadePanel;
     [SerializeField] private CharacterManager characterManager;
+    [SerializeField] private GameConditions gameConditions;
+    [SerializeField] private WarningPanel warningPanel;
 
     [Header("Настройки")]
     [SerializeField] private float fadeDuration = 1f;
@@ -18,6 +20,18 @@ public class BedSleepTrigger : MonoBehaviour
     private NightReportData _pendingReport;
     private bool _defeatOccurred;
     private bool _victoryOccurred;
+
+    private void Awake()
+    {
+        if (gameConditions == null)
+            gameConditions = FindObjectOfType<GameConditions>();
+
+        if (warningPanel == null)
+            warningPanel = FindObjectOfType<WarningPanel>(true);
+
+        Debug.Log("[BedSleepTrigger] Awake: gameConditions=" + (gameConditions != null ? gameConditions.name : "null") +
+                  ", warningPanel=" + (warningPanel != null ? warningPanel.name : "null"));
+    }
 
     private void Start()
     {
@@ -105,35 +119,72 @@ public class BedSleepTrigger : MonoBehaviour
 
     public void OnSleepButtonClicked()
     {
+        Debug.Log("[BedSleepTrigger] OnSleepButtonClicked called");
+
         if (_isSleeping)
         {
             Debug.LogWarning("[BedSleepTrigger] Уже идёт процесс сна, игнорируем повторный клик.");
             return;
         }
 
-        if (GameConditions.Instance != null)
+        var dayCycle = DayCycleManager.Instance ?? FindObjectOfType<DayCycleManager>();
+
+        Debug.Log("[BedSleepTrigger] conditions=" + (gameConditions != null ? gameConditions.name : "null") +
+                  ", warningPanel=" + (warningPanel != null ? warningPanel.name : "null"));
+
+        bool shouldWarn = false;
+        string warningMessage = "";
+
+        if (gameConditions != null && !gameConditions.sleepWarningShownToday)
         {
-            bool generatorBroken = GameConditions.Instance.generatorIsBroken;
-            bool hasNote = GameConditions.Instance.hasNoteUnderDoor;
+            bool generatorBroken = gameConditions.generatorIsBroken;
+            bool hasNote = gameConditions.hasNoteUnderDoor;
+
+            Debug.Log("[BedSleepTrigger] generatorBroken=" + generatorBroken + ", hasNote=" + hasNote);
 
             if (generatorBroken || hasNote)
             {
-                string message;
                 if (generatorBroken && hasNote)
-                    message = "Генератор сломан, и под дверью записка.\nВы не можете спокойно заснуть.";
+                    warningMessage = "Генератор сломан, и под дверью записка.\nВы не можете спокойно заснуть.(или проигнорируйте это сообщение)";
                 else if (generatorBroken)
-                    message = "Генератор сломан.\nВы не можете спокойно заснуть.";
+                    warningMessage = "Генератор сломан.\nВы не можете спокойно заснуть. (или проигнорируйте это сообщение)";
                 else
-                    message = "Под дверью записка.\nВы не можете спокойно заснуть.";
+                    warningMessage = "Под дверью записка.\nВы не можете спокойно заснуть.(или проигнорируйте это сообщение)";
 
-                WarningPanel.Instance.Show(message);
+                shouldWarn = true;
+            }
+        }
+        else
+        {
+            Debug.Log("[BedSleepTrigger] Предупреждение уже показано сегодня или gameConditions null");
+        }
+
+        if (shouldWarn)
+        {
+            if (gameConditions != null)
+                gameConditions.sleepWarningShownToday = true;
+
+            if (warningPanel != null && warningPanel.CanShow())
+            {
+                Debug.Log("[BedSleepTrigger] Показываем окно предупреждения");
+                warningPanel.Show(warningMessage);
                 return;
             }
+            else
+            {
+                Debug.LogWarning("[BedSleepWarning] WarningPanel не готов к показу, переходим ко сну без окна");
+            }
+        }
+
+        if (dayCycle == null)
+        {
+            Debug.LogError("[BedSleepTrigger] DayCycleManager не найден на сцене!");
+            return;
         }
 
         _defeatOccurred = false;
         _victoryOccurred = false;
-        Debug.Log("[BedSleepTrigger] Нажата кнопка Спать, начинаем последовательность сна.");
+        Debug.Log("[BedSleepTrigger] Начинаем последовательность сна.");
         StartCoroutine(SleepSequence());
     }
 

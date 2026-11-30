@@ -177,7 +177,7 @@ public class DayCycleManager : MonoBehaviour
         }
         else if (PlayerPrefs.GetInt("EndlessMode", 0) == 1)
         {
-            // Бесконечный режим: победа не срабатывает
+           
         }
         else if (report.completedDay >= VictoryDay)
         {
@@ -521,11 +521,11 @@ public class DayCycleManager : MonoBehaviour
         {
             if (row == null) continue;
 
-            // Точное совпадение дня — приоритет.
+           
             if (row.day == daysWithout)
                 return row;
 
-            // Иначе самая поздняя подходящая строка действует каждый последующий день.
+            
             if (row.day <= daysWithout &&
                 (best == null || row.day > best.day))
                 best = row;

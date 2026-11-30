@@ -35,8 +35,7 @@ public class CinemachineCursorLook : MonoBehaviour
 
     void Update()
     {
-        // Если курсор над элементом интерфейса (например, кнопкой «крестик»),
-        // не крутим камеру, иначе клик «проскакивает» сквозь UI на сцену.
+
         if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
             return;
 

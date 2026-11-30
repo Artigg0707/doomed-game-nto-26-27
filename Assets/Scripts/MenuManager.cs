@@ -54,7 +54,7 @@ public class MenuManager : MonoBehaviour
 
     private void Start()
     {
-        // Музыка на главном меню — эмбиент.
+      
         if (MusicManager.Instance != null)
             MusicManager.Instance.PlayCategory(MusicCategory.Menu);
 
@@ -72,7 +72,6 @@ public class MenuManager : MonoBehaviour
             SaveSystem.Instance.ResetCurrentSlot();
         }
         MusicManager.Instance?.OnGameplayStart();
-        //SceneManager.LoadScene(gameSceneName);
     }
 
 
@@ -99,7 +98,8 @@ public class MenuManager : MonoBehaviour
 
         SaveSystem.loadPending = true;
         MusicManager.Instance?.OnGameplayStart();
-        //SceneManager.LoadScene(gameSceneName);
+        
+        
     }
 
 
@@ -183,7 +183,8 @@ public class MenuManager : MonoBehaviour
         PlayerPrefs.SetInt("EndlessMode", 1);
         PlayerPrefs.Save();
         MusicManager.Instance?.OnGameplayStart();
-        //SceneManager.LoadScene(gameSceneName);
+       
+        
     }
 
     public void HideEndlessWarning()
@@ -215,7 +216,7 @@ public class MenuManager : MonoBehaviour
         HideGoalWarning();
         NewGame();
 
-        // Запускаем переход на игровую сцену (как при подтверждении бесконечного режима)
+        
         var sceneChanger = FindObjectOfType<ChangeAnimationChangeScene>();
         if (sceneChanger != null)
             sceneChanger.StartGame();

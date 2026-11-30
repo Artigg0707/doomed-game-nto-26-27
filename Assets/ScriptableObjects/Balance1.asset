@@ -14,12 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SurvivalConfig
   victoryDay: 10
   baseMoralePenaltyPerDeath: 10
-  startFoodMin: 8
-  startFoodMax: 10
-  startWaterMin: 8
-  startWaterMax: 10
-  startFuelMin: 4
-  startFuelMax: 6
+  startFoodMin: 6
+  startFoodMax: 8
+  startWaterMin: 6
+  startWaterMax: 8
+  startFuelMin: 2
+  startFuelMax: 4
   baseBreakdownChancePercent: 15
   breakdownChanceForOnePerson: 60
   breakdownReductionPerAdditionalPerson: 10
